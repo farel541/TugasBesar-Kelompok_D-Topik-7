@@ -1,39 +1,32 @@
 #ifndef INTERFACE_H_INCLUDED
 #define INTERFACE_H_INCLUDED
-#include "MLL-02/header/keanggotaan.h"
+
 #include "MLL-02/header/mahasiswa.h"
-#include "BST/header/nilaiBST.h"
+#include "MLL-02/header/komunitas.h"
+#include "MLL-02/header/keanggotaan.h"
 
-void menu(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses */
+void menu(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK);
+/* I.S. list mahasiswa LM, list komunitas LMK, dan list keanggotaan LK terdefinisi
+   F.S. menu utama sistem UKM.TELU ditampilkan dan pilihan pengguna diproses */
 
-void menuFiturUmum(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
+void menuFiturUmum(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK);
+/* I.S. list mahasiswa LM, list komunitas LMK, dan list keanggotaan LK terdefinisi
    F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
 
-void menuFiturUmumKRS(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu KRS ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK);
+/* I.S. list mahasiswa LM, list komunitas LMK, dan list keanggotaan LK terdefinisi
+   F.S. menu pengelolaan data mahasiswa (tambah, hapus, cari, tampil) ditampilkan dan pilihan pengguna diproses */
 
-void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mahasiswa ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK);
+/* I.S. list mahasiswa LM, list komunitas LMK, dan list keanggotaan LK terdefinisi
+   F.S. menu pengelolaan data komunitas (tambah, hapus, cari, tampil) ditampilkan dan pilihan pengguna diproses */
 
-void menuFiturUmumMatakuliah(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mata kuliah ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmumKeanggotaan(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK);
+/* I.S. list mahasiswa LM, list komunitas LMK, dan list keanggotaan LK terdefinisi
+   F.S. menu pengelolaan data relasi keanggotaan (tambah, hapus, cari, tampil) ditampilkan dan pilihan pengguna diproses */
 
-void menuFiturUmumNilai(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu nilai ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturKhusus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturBonus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
+void menuFiturKhususMLL(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK);
+/* I.S. list mahasiswa LM, list komunitas LMK, dan list keanggotaan LK terdefinisi
+   F.S. proses pendaftaran keanggotaan baru diproses dengan validasi batas maksimal 3 komunitas per mahasiswa */
 
 #endif // INTERFACE_H_INCLUDED

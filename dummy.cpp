@@ -2,113 +2,69 @@
 
 namespace
 {
-    void appendKRS(ListMahasiswa &LM, ListMatakuliah &LMK, const string &nim, const string &kodeMK, const string &id, int semester, int tahunAkademik, const string &kelas)
-    /* I.S. mahasiswa dengan NIM dan mata kuliah dengan kode MK tersedia
-       F.S. elemen KRS baru ditambahkan ke daftar KRS mahasiswa dan terhubung ke mata kuliah */
+    void appendKeanggotaan(ListKeanggotaan &LK, ListMahasiswa LM, ListKmts LMK, const string &nim, const string &kodeKmts, const string &tgl, const string &jabatan, const string &status)
+    /* I.S. mahasiswa dengan NIM dan komunitas dengan kode tersedia
+       F.S. elemen keanggotaan baru ditambahkan ke LK dan terhubung ke mahasiswa serta komunitas */
     {
-        addressM parent = findElm(LM, nim);
-        addressMK child = findElm(LMK, kodeMK);
-        infotypeK info = {id, kelas, "Aktif", semester, tahunAkademik};
-        addressK node = createElemen(info, child);
-        insertLast(parent->LK, node);
-    }
-
-    NilaiAkademik makeNilai(int id, const string &nim, const string &kodeMK, int tugas, int kuis, int uts, int uas)
-    /* I.S. identitas nilai dan seluruh komponen nilai terdefinisi
-       F.S. mengembalikan data nilai akademik dengan nilai akhir dan grade hasil perhitungan */
-    {
-        NilaiAkademik info;
-        info.idNilai = id;
-        info.nim = nim;
-        info.kodeMK = kodeMK;
-        info.semester = 7;
-        info.tahunAkademik = 2026;
-        info.nilaiTugas = tugas;
-        info.nilaiKuis = kuis;
-        info.nilaiUTS = uts;
-        info.nilaiUAS = uas;
-        hitungNilaiAkhir(info);
-        return info;
+        addressMhs parent = findMahasiswa(LM, nim);
+        addressKmts child = findKmts(LMK, kodeKmts);
+        if (parent != nullptr && child != nullptr) {
+            InfotypeKeanggotaan info = {tgl, jabatan, status};
+            addressKgtn node = alokasiKeanggotaan(info, parent, child);
+            insertLastKeanggotaan(LK, node);
+        }
     }
 }
 
 void dummyMahasiswa(ListMahasiswa &LM)
 /* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi 5 mahasiswa dengan relasi DLL */
+   F.S. LM berisi 6 mahasiswa dalam DLL */
 {
-    const infotypeM data[] = {
-        {"Andi Saputra", "231001", "Informatika", 2023},
-        {"Budi Santoso", "231002", "Informatika", 2023},
-        {"Citra Lestari", "231003", "Sistem Informasi", 2023},
-        {"Dinda Putri", "231004", "Informatika", 2023},
-        {"Eko Pratama", "231005", "Sistem Informasi", 2023}
+    const infotypeMahasiswa data[] = {
+        {"1030123001", "Andi_Saputra", "S1_Informatika", "2023"},
+        {"1030123002", "Budi_Santoso", "S1_Informatika", "2023"},
+        {"1030123003", "Citra_Lestari", "S1_RPL", "2024"},
+        {"1030123004", "Dinda_Putri", "S1_Sains_Data", "2024"},
+        {"1030123005", "Eko_Pratama", "S1_TI", "2025"},
+        {"1030123006", "Farah_Nabila", "S1_Informatika", "2025"}
     };
 
     for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressM node = createElemen(data[i]);
-        insertLast(LM, node);
+        addressMhs node = alokasiMahasiswa(data[i]);
+        insertLastMahasiswa(LM, node);
     }
 }
 
-void dummyMatakuliah(ListMatakuliah &LMK)
+void dummyKomunitas(ListKmts &LMK)
 /* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi 5 mata kuliah dalam SLL */
+   F.S. LMK berisi 5 komunitas dalam DLL */
 {
-    const infotypeMK data[] = {
-        {"Algoritma dan Pemrograman", "IF101", 3, 1},
-        {"Struktur Data", "IF102", 3, 2},
-        {"Basis Data", "IF103", 3, 3},
-        {"Pemrograman Berorientasi Objek", "IF104", 3, 3},
-        {"Jaringan Komputer", "IF105", 3, 4}
+    const infotypeKomunitas data[] = {
+        {"Central_Computer_Improvement", "CCI", "Teknologi"},
+        {"Student_English_Association", "SEARCH", "Bahasa"},
+        {"TelU_Robotics_Club", "ROBOT", "Riset"},
+        {"TelU_Basketball", "BASKET", "Olahraga"},
+        {"TelU_Photography_Society", "FOTOGRAFI", "Seni"}
     };
 
     for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressMK node = createElemen(data[i]);
-        insertLast(LMK, node);
+        addressKmts node = alokasiKmts(data[i]);
+        insertLastKmts(LMK, node);
     }
 }
 
-void dummyKRS(ListMahasiswa &LM, ListMatakuliah &LMK)
-/* I.S. LM berisi 5 mahasiswa dan LMK berisi 5 mata kuliah
-   F.S. KRS mahasiswa terhubung ke mata kuliah; total 10 relasi */
+void dummyKeanggotaan(ListKeanggotaan &LK, ListMahasiswa LM, ListKmts LMK)
+/* I.S. LM berisi 6 mahasiswa dan LMK berisi 5 komunitas
+   F.S. LK terhubung ke mahasiswa dan komunitas; total 10 relasi */
 {
-    addressM parent = LM.first;
-    while (parent != NULL) {
-        CreateList(parent->LK);
-        parent = parent->next;
-    }
-
-    appendKRS(LM, LMK, "231001", "IF101", "KRS001", 7, 2026, "A");
-    appendKRS(LM, LMK, "231001", "IF103", "KRS002", 7, 2026, "A");
-    appendKRS(LM, LMK, "231002", "IF102", "KRS003", 7, 2026, "B");
-    appendKRS(LM, LMK, "231002", "IF103", "KRS004", 7, 2026, "B");
-    appendKRS(LM, LMK, "231003", "IF101", "KRS005", 7, 2026, "A");
-    appendKRS(LM, LMK, "231003", "IF104", "KRS006", 7, 2026, "A");
-    appendKRS(LM, LMK, "231004", "IF105", "KRS007", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF102", "KRS008", 7, 2026, "B");
-    appendKRS(LM, LMK, "231004", "IF101", "KRS009", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF103", "KRS010", 7, 2026, "B");
-}
-
-void dummyNilai(BST &T)
-/* I.S. T terdefinisi dan kosong
-   F.S. T berisi 10 data nilai akademik */
-{
-    const NilaiAkademik data[] = {
-        makeNilai(50, "231001", "IF101", 85, 80, 82, 88),
-        makeNilai(30, "231001", "IF103", 80, 75, 78, 82),
-        makeNilai(70, "231002", "IF102", 90, 85, 88, 92),
-        makeNilai(20, "231002", "IF103", 75, 78, 72, 80),
-        makeNilai(40, "231003", "IF101", 88, 90, 85, 87),
-        makeNilai(60, "231003", "IF104", 82, 80, 84, 86),
-        makeNilai(80, "231004", "IF105", 70, 75, 72, 78),
-        makeNilai(35, "231005", "IF102", 85, 82, 80, 84),
-        makeNilai(85, "231004", "IF101", 90, 88, 92, 94),
-        makeNilai(90, "231005", "IF103", 68, 70, 72, 74)
-    };
-
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressN node = createElemen(data[i]);
-        insertNode(T, node);
-    }
+    appendKeanggotaan(LK, LM, LMK, "1030123001", "CCI", "10-09-2025", "Ketua_Divisi", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123001", "ROBOT", "15-09-2025", "Anggota", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123001", "SEARCH", "20-09-2025", "Anggota", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123002", "CCI", "12-09-2025", "Wakil_Ketua", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123002", "BASKET", "18-09-2025", "Anggota", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123003", "SEARCH", "20-09-2025", "Sekretaris", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123003", "FOTOGRAFI", "22-09-2025", "Anggota", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123004", "BASKET", "24-09-2025", "Bendahara", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123005", "ROBOT", "25-09-2025", "Anggota", "Aktif");
+    appendKeanggotaan(LK, LM, LMK, "1030123006", "FOTOGRAFI", "28-09-2025", "Anggota", "Aktif");
 }

@@ -1,10 +1,16 @@
 #ifndef KEANGGOTAAN_H_INCLUDED
 #define KEANGGOTAAN_H_INCLUDED
+
 #include "komunitas.h"
 #include <string>
 #include <iostream>
 
 using namespace std;
+
+// Forward declaration agar tidak bentrok (circular include) dengan mahasiswa.h
+struct elmMahasiswa;
+typedef struct elmMahasiswa *addressMhs;
+struct ListMahasiswa;
 
 struct InfotypeKeanggotaan
 {
@@ -12,13 +18,15 @@ struct InfotypeKeanggotaan
    string jabatan;
    string status;
 };
-      // variabel alias untuk infor
-typedef  struct elmKeanggotaan *addressKgtn  ;// variabel alias untuk pointer
+
+typedef struct elmKeanggotaan *addressKgtn;
 
 // kerangka dari elemen list
-struct elmkeanggotaan
+struct elmKeanggotaan
 {
    InfotypeKeanggotaan info;
+   addressMhs toMahasiswa; 
+   addressKmts toKomunitas; 
    addressKgtn next;
    addressKgtn prev; 
 };
@@ -26,14 +34,9 @@ struct elmkeanggotaan
 // kerangka dari list
 struct ListKeanggotaan
 {
-    addressKgtn first;
+   addressKgtn first;
    addressKgtn last;
 };
-
-// pengecekan apakah list kosong
-bool isEmpty(ListKeanggotaan LK)
-/* I.S. list LK terdefinisi
-   F.S. true jika list kosong dan false jika tidak kosong */
 
 // pengecekan apakah list kosong
 bool isEmpty(ListKeanggotaan LK);
@@ -48,16 +51,24 @@ void createListKeanggotaan(ListKeanggotaan &LK);
 // manajemen memori
 addressKgtn alokasiKeanggotaan(InfotypeKeanggotaan x, addressMhs pMhs, addressKmts pKmts);
 /* I.S. info keanggotaan x, alamat mahasiswa pMhs, dan alamat komunitas pKmts terdefinisi
-   F.S. mengembalikan alamat elemen keanggotaan berisi x, next/prev NULL, dan menunjuk pMhs serta pKmts */
+   F.S. mengembalikan alamat elemen keanggotaan berisi x, next/prev nullptr, dan menunjuk pMhs serta pKmts */
 
 void dealokasiKeanggotaan(addressKgtn &P);
 /* I.S. pointer P terdefinisi
-   F.S. elemen keanggotaan di-dealokasi; elemen mahasiswa dan komunitas yang ditunjuk tidak ikut dihapus */
+   F.S. pointer P di-set nullptr; elemen mahasiswa dan komunitas yang ditunjuk tidak ikut dihapus */
 
 // pencarian sebuah elemen list
 addressKgtn findKeanggotaan(ListKeanggotaan LK, string NIM, string kodeKomunitas);
 /* I.S. list LK, NIM mahasiswa, dan kode komunitas terdefinisi
-   F.S. mengembalikan alamat elemen keanggotaan yang cocok atau NULL jika tidak ditemukan */
+   F.S. mengembalikan alamat elemen keanggotaan yang cocok atau nullptr jika tidak ditemukan */
+
+void showKomunitasByMahasiswa(ListKeanggotaan LK, string NIM);
+/* I.S. list LK dan NIM mahasiswa terdefinisi
+   F.S. menampilkan daftar komunitas yang diikuti oleh mahasiswa dengan NIM tersebut */
+
+void showAnggotaByKomunitas(ListKeanggotaan LK, string kodeKomunitas);
+/* I.S. list LK dan kodeKomunitas terdefinisi
+   F.S. menampilkan daftar mahasiswa yang tergabung dalam komunitas tersebut */
 
 // penambahan elemen
 void insertFirstKeanggotaan(ListKeanggotaan &LK, addressKgtn P);
@@ -65,7 +76,7 @@ void insertFirstKeanggotaan(ListKeanggotaan &LK, addressKgtn P);
    F.S. menempatkan elemen beralamat P pada awal list */
 
 void insertAfterKeanggotaan(ListKeanggotaan &LK, addressKgtn Prec, addressKgtn P);
-/* I.S. terdefinisi list LK yang mungkin kosong, elemen list P dan elemen list prec
+/* I.S. terdefinisi list LK yang tidak kosong, elemen list P dan elemen list Prec
    F.S. menempatkan elemen beralamat P sesudah elemen beralamat Prec */
 
 void insertLastKeanggotaan(ListKeanggotaan &LK, addressKgtn P);
@@ -86,10 +97,14 @@ void deleteLastKeanggotaan(ListKeanggotaan &LK, addressKgtn &P);
         atau tidak ada elemen list terakhir */
 
 void deleteAfterKeanggotaan(ListKeanggotaan &LK, addressKgtn Prec, addressKgtn &P);
-/* I.S. terdefinisi list LK yang mungkin kosong, elemen list P dan elemen list prec
-   F.S. P adalah alamat dari elemen list setelah prec yang akan dihapus
-        dan elemen list setelah P akan terhubung langsung dengan prec
+/* I.S. terdefinisi list LK yang tidak kosong, elemen list P dan elemen list Prec
+   F.S. P adalah alamat dari elemen list setelah Prec yang akan dihapus
+        dan elemen list setelah P akan terhubung langsung dengan Prec
         atau tidak ada elemen list setelahnya */
+
+void deleteKeanggotaanSpesifik(ListKeanggotaan &LK, string NIM, string kodeKomunitas);
+/* I.S. terdefinisi list LK, NIM mahasiswa, dan kodeKomunitas
+   F.S. jika relasi ditemukan maka elemen tersebut dihapus dari list LK */
 
 void showAllKeanggotaan(ListKeanggotaan LK);
 /* I.S. terdefinisi list LK yang mungkin kosong
@@ -98,16 +113,5 @@ void showAllKeanggotaan(ListKeanggotaan LK);
 InfotypeKeanggotaan inputDataKeanggotaan();
 /* I.S. ~
    F.S. meminta data keanggotaan dari user */
-
-// ==================== FUNGSIONAL KHUSUS 1 ====================
-int countKomunitasMahasiswa(ListKeanggotaan LK, string NIM);
-/* I.S. list LK dan NIM terdefinisi
-   F.S. mengembalikan jumlah komunitas yang saat ini diikuti oleh mahasiswa dengan NIM tersebut */
-
-bool gabungKomunitas(ListKeanggotaan &LK, ListMahasiswa LM, ListKmts LMK, string NIM, string kodeKomunitas, InfotypeKeanggotaan x);
-/* I.S. LK, LM, LMK, NIM, kodeKomunitas, dan data relasi x terdefinisi
-   F.S. jika mahasiswa dan komunitas ditemukan, belum terdaftar pada komunitas tersebut,
-        dan countKomunitasMahasiswa(LK, NIM) < 3, maka relasi baru ditambahkan ke LK dan mengembalikan true;
-        jika melanggar batas maksimal 3 komunitas atau tidak valid, mengembalikan false */
 
 #endif // KEANGGOTAAN_H_INCLUDED
