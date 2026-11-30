@@ -93,3 +93,12 @@ void deleteKeanggotaanSpesifik(ListKeanggotaan &LK, string NIM, string kodeKomun
     dealokasiKeanggotaan(hapus);
     cout << "Keanggotaan berhasil dihapus." << endl;
 }
+
+
+InfotypeKeanggotaan inputDataKeanggotaan() {
+    InfotypeKeanggotaan x;
+    cout << "Tanggal Bergabung (DD-MM-YYYY) : "; cin >> x.tanggalBergabung;
+    cout << "Jabatan                        : "; cin >> x.jabatan;
+    cout << "Status Anggota                 : "; cin >> x.status;
+    return x;
+}

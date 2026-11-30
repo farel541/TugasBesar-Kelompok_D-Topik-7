@@ -74,3 +74,11 @@ void deleteAfterKmts(ListKmts &LMK, addressKmts Prec, addressKmts &P) {
         }
     }
 }
+
+infotypeKomunitas inputDataKmts() {
+    infotypeKomunitas x;
+    cout << "Kode Komunitas : "; cin >> x.kode;
+    cout << "Nama Komunitas : "; cin >> x.nama;
+    cout << "Kategori       : "; cin >> x.kategori;
+    return x;
+}

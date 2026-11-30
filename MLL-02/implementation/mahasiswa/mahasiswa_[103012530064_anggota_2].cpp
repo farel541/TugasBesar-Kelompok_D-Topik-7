@@ -77,6 +77,16 @@ void deleteAfterMahasiswa(ListMahasiswa &LM, addressMhs Prec, addressMhs &P) {
     }
 }
 
+bool isKomunitasDireferensikan(ListKeanggotaan LK, addressKmts K) {
+    addressKgtn R = LK.first;
+    while (R != nullptr) {
+        if (R->toKomunitas == K) {
+            return true;
+        }
+        R = R->next;
+    }
+    return false;
+}
 
 infotypeMahasiswa inputDataMahasiswa() {
     infotypeMahasiswa x;

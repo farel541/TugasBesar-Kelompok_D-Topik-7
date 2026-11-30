@@ -9,17 +9,18 @@ int main()
    F.S. data dummy dimuat dan menu utama dijalankan */
 {
     ListMahasiswa LM = {};
-    ListMatakuliah LMK = {};
-    BST T = {};
+    ListKmts LMK = {};
+    ListKeanggotaan LK = {};
 
-    CreateList(LM);
-    CreateList(LMK);
-    CreateBST(T);
+    createListMahasiswa(LM);
+    createListKmts(LMK);
+    createListKeanggotaan(LK);
 
     dummyMahasiswa(LM);
-    dummyMatakuliah(LMK);
-    dummyKRS(LM, LMK);
-    dummyNilai(T);
+    dummyKomunitas(LMK);
+    dummyKeanggotaan(LK, LM, LMK);
 
-    menu(LM, LMK, T);
+    menu(LM, LMK, LK);
+
+    return 0;
 }

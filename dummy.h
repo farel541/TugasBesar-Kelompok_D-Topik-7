@@ -14,7 +14,7 @@ void dummyKeanggotaan(ListKeanggotaan &LK, ListMahasiswa LM, ListKmts LMK);
 /* I.S. LM berisi mahasiswa dan LMK berisi komunitas
    F.S. LK berisi minimal 10 relasi keanggotaan antara mahasiswa dan komunitas */
 
-void dummyAktivitas(BST &T, ListMahasiswa LM, ListKmts LMK, ListKeanggotaan LK);
+//void dummyAktivitas(BST &T, ListMahasiswa LM, ListKmts LMK, ListKeanggotaan LK);
 /* I.S. T terdefinisi dan kosong
    F.S. T berisi minimal 10 data aktivitas keaktifan mahasiswa */
 
