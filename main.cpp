@@ -5,22 +5,23 @@
 using namespace std;
 
 int main()
-/* I.S. program mulai dijalankan
-   F.S. data dummy dimuat dan menu utama dijalankan */
 {
     ListMahasiswa LM = {};
     ListKmts LMK = {};
     ListKeanggotaan LK = {};
+    BST T = {};
 
     createListMahasiswa(LM);
     createListKmts(LMK);
     createListKeanggotaan(LK);
+    createBST(T);
 
     dummyMahasiswa(LM);
     dummyKomunitas(LMK);
     dummyKeanggotaan(LK, LM, LMK);
+    dummyAktivitas(T, LK);
 
-    menu(LM, LMK, LK);
+    menu(LM, LMK, LK, T);
 
     return 0;
 }

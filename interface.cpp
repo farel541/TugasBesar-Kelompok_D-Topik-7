@@ -6,46 +6,38 @@ void jedaLayar() {
     cin >> lanjut;
 }
 
-int hitungKomunitasMahasiswa(ListKeanggotaan LK, string NIM) {
-    int count = 0;
-    addressKgtn P = LK.first;
-    while (P != nullptr) {
-        if (P->toMahasiswa != nullptr && P->toMahasiswa->info.NIM == NIM) {
-            count++;
-        }
-        P = P->next;
-    }
-    return count;
-}
-
-void menu(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK) {
+void menu(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK, BST &T) {
     system("cls");
     int pilih;
     cout << "=======================================================" << endl;
     cout << "||Sistem Informasi Unit Kegiatan Mahasiswa (UKM.TELU)||" << endl;
     cout << "=======================================================" << endl;
-    cout << "|| 1. Fitur Umum (MLL-02)                            ||" << endl;
-    cout << "|| 2. Fitur Khusus (Gabung Komunitas Max 3)          ||" << endl;
+    cout << "|| 1. Fitur Umum (MLL-02 & BST)                      ||" << endl;
+    cout << "|| 2. Fitur Khusus                                   ||" << endl;
+    cout << "|| 3. Fitur Bonus                                    ||" << endl;
     cout << "=======================================================" << endl;
     cout << "|| 0. Exit                                           ||" << endl;
     cout << "=======================================================" << endl;
     cout << "Pilih : "; cin >> pilih;
     switch (pilih) {
         case 1:
-            menuFiturUmum(LM, LMK, LK);
+            menuFiturUmum(LM, LMK, LK, T);
             break;
         case 2:
-            menuFiturKhususMLL(LM, LMK, LK);
+            menuFiturKhusus(LM, LMK, LK, T);
+            break;
+        case 3:
+            menuFiturBonus(LM, LMK, LK, T);
             break;
         case 0:
             cout << "Keluar dari program UKM.TELU..." << endl;
             break;
         default:
-            menu(LM, LMK, LK);
+            menu(LM, LMK, LK, T);
     }
 }
 
-void menuFiturUmum(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK) {
+void menuFiturUmum(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK, BST &T) {
     system("cls");
     int pilih;
     cout << "================================================" << endl;
@@ -55,33 +47,36 @@ void menuFiturUmum(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK) {
     cout << "|| 1. Mahasiswa                               ||" << endl;
     cout << "|| 2. Komunitas                               ||" << endl;
     cout << "|| 3. Keanggotaan                             ||" << endl;
+    cout << "|| 4. Aktivitas (BST)                         ||" << endl;
     cout << "================================================" << endl;
     cout << "|| 0. Kembali                                 ||" << endl;
     cout << "================================================" << endl;
     cout << "Pilih : "; cin >> pilih;
     switch (pilih) {
         case 1:
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         case 2:
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         case 3:
-            menuFiturUmumKeanggotaan(LM, LMK, LK);
+            menuFiturUmumKeanggotaan(LM, LMK, LK, T);
+            break;
+        case 4:
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
             break;
         case 0:
-            menu(LM, LMK, LK);
+            menu(LM, LMK, LK, T);
             break;
         default:
-            menuFiturUmum(LM, LMK, LK);
+            menuFiturUmum(LM, LMK, LK, T);
     }
 }
 
-void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK) {
+void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK, BST &T) {
     system("cls");
     int pilih;
     cout << "================================================" << endl;
-    cout << "||  Unit Kegiatan Mahasiswa (UKM.TELU)        ||" << endl;
     cout << "||           Fitur Umum Mahasiswa             ||" << endl;
     cout << "================================================" << endl;
     cout << "|| 1. Tambah Mahasiswa (first)                ||" << endl;
@@ -106,7 +101,7 @@ void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Gagal: NIM sudah terdaftar." << endl;
             }
             jedaLayar();
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         }
         case 2: {
@@ -121,7 +116,7 @@ void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "NIM acuan tidak ditemukan." << endl;
             }
             jedaLayar();
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         }
         case 3: {
@@ -133,7 +128,7 @@ void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Gagal: NIM sudah terdaftar." << endl;
             }
             jedaLayar();
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         }
         case 4: {
@@ -144,7 +139,7 @@ void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 dealokasiMahasiswa(P);
             }
             jedaLayar();
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         }
         case 5: {
@@ -160,7 +155,7 @@ void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Elemen tidak ditemukan." << endl;
             }
             jedaLayar();
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         }
         case 6: {
@@ -171,7 +166,7 @@ void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 dealokasiMahasiswa(P);
             }
             jedaLayar();
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         }
         case 7: {
@@ -193,27 +188,26 @@ void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 searchMahasiswaByNama(LM, nama);
             }
             jedaLayar();
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         }
         case 8:
             showAllMahasiswa(LM);
             jedaLayar();
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
             break;
         case 0:
-            menuFiturUmum(LM, LMK, LK);
+            menuFiturUmum(LM, LMK, LK, T);
             break;
         default:
-            menuFiturUmumMahasiswa(LM, LMK, LK);
+            menuFiturUmumMahasiswa(LM, LMK, LK, T);
     }
 }
 
-void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK) {
+void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK, BST &T) {
     system("cls");
     int pilih;
     cout << "================================================" << endl;
-    cout << "||  Unit Kegiatan Mahasiswa (UKM.TELU)        ||" << endl;
     cout << "||           Fitur Umum Komunitas             ||" << endl;
     cout << "================================================" << endl;
     cout << "|| 1. Tambah Komunitas (first)                ||" << endl;
@@ -238,7 +232,7 @@ void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Gagal: Kode komunitas sudah terdaftar." << endl;
             }
             jedaLayar();
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         }
         case 2: {
@@ -253,7 +247,7 @@ void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Kode komunitas acuan tidak ditemukan." << endl;
             }
             jedaLayar();
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         }
         case 3: {
@@ -265,7 +259,7 @@ void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Gagal: Kode komunitas sudah terdaftar." << endl;
             }
             jedaLayar();
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         }
         case 4: {
@@ -278,7 +272,7 @@ void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Gagal: Komunitas kosong atau masih memiliki anggota aktif." << endl;
             }
             jedaLayar();
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         }
         case 5: {
@@ -294,7 +288,7 @@ void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Gagal: Elemen tidak ditemukan atau masih memiliki anggota aktif." << endl;
             }
             jedaLayar();
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         }
         case 6: {
@@ -307,7 +301,7 @@ void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Gagal: Komunitas kosong atau masih memiliki anggota aktif." << endl;
             }
             jedaLayar();
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         }
         case 7: {
@@ -320,27 +314,26 @@ void menuFiturUmumKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &L
                 cout << "Komunitas tidak ditemukan." << endl;
             }
             jedaLayar();
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         }
         case 8:
             showAllKmts(LMK);
             jedaLayar();
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
             break;
         case 0:
-            menuFiturUmum(LM, LMK, LK);
+            menuFiturUmum(LM, LMK, LK, T);
             break;
         default:
-            menuFiturUmumKomunitas(LM, LMK, LK);
+            menuFiturUmumKomunitas(LM, LMK, LK, T);
     }
 }
 
-void menuFiturUmumKeanggotaan(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK) {
+void menuFiturUmumKeanggotaan(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK, BST &T) {
     system("cls");
     int pilih;
     cout << "================================================" << endl;
-    cout << "||  Unit Kegiatan Mahasiswa (UKM.TELU)        ||" << endl;
     cout << "||          Fitur Umum Keanggotaan            ||" << endl;
     cout << "================================================" << endl;
     cout << "|| 1. Tambah Keanggotaan (first)              ||" << endl;
@@ -376,7 +369,7 @@ void menuFiturUmumKeanggotaan(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan 
                 cout << "NIM atau Kode Komunitas tidak ditemukan." << endl;
             }
             jedaLayar();
-            menuFiturUmumKeanggotaan(LM, LMK, LK);
+            menuFiturUmumKeanggotaan(LM, LMK, LK, T);
             break;
         }
         case 4: {
@@ -385,7 +378,7 @@ void menuFiturUmumKeanggotaan(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan 
             if (P != nullptr) dealokasiKeanggotaan(P);
             cout << "Keanggotaan pertama dihapus." << endl;
             jedaLayar();
-            menuFiturUmumKeanggotaan(LM, LMK, LK);
+            menuFiturUmumKeanggotaan(LM, LMK, LK, T);
             break;
         }
         case 5: {
@@ -396,7 +389,7 @@ void menuFiturUmumKeanggotaan(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan 
                 cout << "Keanggotaan setelah elemen pertama dihapus." << endl;
             }
             jedaLayar();
-            menuFiturUmumKeanggotaan(LM, LMK, LK);
+            menuFiturUmumKeanggotaan(LM, LMK, LK, T);
             break;
         }
         case 6: {
@@ -405,7 +398,7 @@ void menuFiturUmumKeanggotaan(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan 
             if (P != nullptr) dealokasiKeanggotaan(P);
             cout << "Keanggotaan terakhir dihapus." << endl;
             jedaLayar();
-            menuFiturUmumKeanggotaan(LM, LMK, LK);
+            menuFiturUmumKeanggotaan(LM, LMK, LK, T);
             break;
         }
         case 7: {
@@ -413,43 +406,198 @@ void menuFiturUmumKeanggotaan(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan 
             cout << "Masukkan NIM Mahasiswa: "; cin >> nim;
             showKomunitasByMahasiswa(LK, nim);
             jedaLayar();
-            menuFiturUmumKeanggotaan(LM, LMK, LK);
+            menuFiturUmumKeanggotaan(LM, LMK, LK, T);
             break;
         }
         case 8:
             showAllKeanggotaan(LK);
             jedaLayar();
-            menuFiturUmumKeanggotaan(LM, LMK, LK);
+            menuFiturUmumKeanggotaan(LM, LMK, LK, T);
             break;
         case 0:
-            menuFiturUmum(LM, LMK, LK);
+            menuFiturUmum(LM, LMK, LK, T);
             break;
         default:
-            menuFiturUmumKeanggotaan(LM, LMK, LK);
+            menuFiturUmumKeanggotaan(LM, LMK, LK, T);
     }
 }
 
-void menuFiturKhususMLL(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK) {
+void menuFiturUmumAktivitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK, BST &T) {
     system("cls");
-    cout << "=== GABUNG KOMUNITAS (MAKSIMAL 3 KOMUNITAS) ===" << endl;
-    string nim, kode;
-    cout << "NIM Mahasiswa  : "; cin >> nim;
-    cout << "Kode Komunitas : "; cin >> kode;
+    int pilih;
+    cout << "================================================" << endl;
+    cout << "||         Fitur Umum Aktivitas (BST)         ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Tambah Aktivitas                        ||" << endl;
+    cout << "|| 2. Hapus Aktivitas                         ||" << endl;
+    cout << "|| 3. Cari Aktivitas (ID Aktivitas)           ||" << endl;
+    cout << "|| 4. Tampilkan Traversal (In-Order)          ||" << endl;
+    cout << "|| 5. Tampilkan Traversal (Pre-Order)         ||" << endl;
+    cout << "|| 6. Tampilkan Traversal (Post-Order)        ||" << endl;
+    cout << "|| 7. Info Tree (Min, Max, Tinggi, Jml Node)  ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : "; cin >> pilih;
+    switch (pilih) {
+        case 1: {
+            Aktivitas x = inputDataAktivitas();
+            if (findAktivitas(T, x.idAktivitas) == nullptr) {
+                insertAktivitas(T, alokasiAktivitas(x));
+                cout << "Aktivitas berhasil ditambahkan ke BST." << endl;
+            } else {
+                cout << "Gagal: ID Aktivitas sudah ada." << endl;
+            }
+            jedaLayar();
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
+            break;
+        }
+        case 2: {
+            int id;
+            cout << "Masukkan ID Aktivitas yang dihapus: "; cin >> id;
+            deleteAktivitas(T, id);
+            cout << "Proses hapus selesai." << endl;
+            jedaLayar();
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
+            break;
+        }
+        case 3: {
+            int id;
+            cout << "Masukkan ID Aktivitas: "; cin >> id;
+            addressAktivitas P = findAktivitas(T, id);
+            if (P != nullptr) {
+                cout << "Ditemukan: " << P->info.namaKegiatan << " | NIM: " << P->info.NIM
+                     << " | Komunitas: " << P->info.kodeKomunitas << " | Poin: " << P->info.poinKeaktifan << endl;
+            } else {
+                cout << "Aktivitas tidak ditemukan." << endl;
+            }
+            jedaLayar();
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
+            break;
+        }
+        case 4:
+            inOrderAktivitas(T.root);
+            jedaLayar();
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
+            break;
+        case 5:
+            preOrderAktivitas(T.root);
+            jedaLayar();
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
+            break;
+        case 6:
+            postOrderAktivitas(T.root);
+            jedaLayar();
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
+            break;
+        case 7: {
+            addressAktivitas minNode = findMinAktivitas(T);
+            addressAktivitas maxNode = findMaxAktivitas(T);
 
-    addressMhs M = findMahasiswa(LM, nim);
-    addressKmts K = findKmts(LMK, kode);
+            cout << "ID Minimum   : ";
+            if (minNode != nullptr) {
+                cout << minNode->info.idAktivitas << endl;
+            } else {
+                cout << "Kosong" << endl;
+            }
 
-    if (M == nullptr || K == nullptr) {
-        cout << "Gagal: NIM Mahasiswa atau Kode Komunitas tidak ditemukan." << endl;
-    } else if (findKeanggotaan(LK, nim, kode) != nullptr) {
-        cout << "Gagal: Mahasiswa sudah terdaftar di komunitas tersebut." << endl;
-    } else if (hitungKomunitasMahasiswa(LK, nim) >= 3) {
-        cout << "Gagal: Mahasiswa " << M->info.nama << " sudah bergabung di 3 komunitas (Batas Maksimal)." << endl;
-    } else {
-        InfotypeKeanggotaan rel = inputDataKeanggotaan();
-        insertLastKeanggotaan(LK, alokasiKeanggotaan(rel, M, K));
-        cout << "Berhasil: " << M->info.nama << " resmi bergabung ke " << K->info.nama << "." << endl;
+            cout << "ID Maksimum  : ";
+            if (maxNode != nullptr) {
+                cout << maxNode->info.idAktivitas << endl;
+            } else {
+                cout << "Kosong" << endl;
+            }
+
+            cout << "Tinggi Pohon : " << heightBST(T.root) << endl;
+            cout << "Jumlah Node  : " << countNodeAktivitas(T.root) << endl;
+            jedaLayar();
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
+            break;
+        }
+        case 0:
+            menuFiturUmum(LM, LMK, LK, T);
+            break;
+        default:
+            menuFiturUmumAktivitas(LM, LMK, LK, T);
     }
-    jedaLayar();
-    menu(LM, LMK, LK);
+}
+
+void menuFiturKhusus(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK, BST &T) {
+    system("cls");
+    int pilih;
+    cout << "================================================" << endl;
+    cout << "||                 Fitur Khusus               ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Gabung Komunitas (Maksimal 3 Komunitas) ||" << endl;
+    cout << "|| 2. Catat Aktivitas Mahasiswa ke BST        ||" << endl;
+    cout << "|| 3. Tampilkan 5 Mahasiswa Paling Aktif      ||" << endl;
+    cout << "|| 4. Tampilkan Seluruh Aktivitas             ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : "; cin >> pilih;
+    switch (pilih) {
+        case 1:
+            khusus1_gabungKomunitas(LM, LMK, LK);
+            jedaLayar();
+            menuFiturKhusus(LM, LMK, LK, T);
+            break;
+        case 2:
+            khusus2_catatAktivitas(T, LM, LMK, LK);
+            jedaLayar();
+            menuFiturKhusus(LM, LMK, LK, T);
+            break;
+        case 3:
+            khusus3_top5MahasiswaAktif(LM, T);
+            jedaLayar();
+            menuFiturKhusus(LM, LMK, LK, T);
+            break;
+        case 4:
+            khusus4_tampilSemuaAktivitas(T);
+            jedaLayar();
+            menuFiturKhusus(LM, LMK, LK, T);
+            break;
+        case 0:
+            menu(LM, LMK, LK, T);
+            break;
+        default:
+            menuFiturKhusus(LM, LMK, LK, T);
+    }
+}
+
+void menuFiturBonus(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &LK, BST &T) {
+    system("cls");
+    int pilih;
+    cout << "================================================" << endl;
+    cout << "||                 Fitur Bonus                ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Komunitas dengan Aktivitas Terbanyak    ||" << endl;
+    cout << "|| 2. Mahasiswa Tanpa Aktivitas Apapun        ||" << endl;
+    cout << "|| 3. Rekap Keaktifan Mahasiswa per Angkatan  ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : "; cin >> pilih;
+    switch (pilih) {
+        case 1:
+            bonus1_komunitasAktivitasTerbanyak(LMK, T);
+            jedaLayar();
+            menuFiturBonus(LM, LMK, LK, T);
+            break;
+        case 2:
+            bonus2_mahasiswaTanpaAktivitas(LM, T);
+            jedaLayar();
+            menuFiturBonus(LM, LMK, LK, T);
+            break;
+        case 3:
+            bonus3_rekapKeaktifanPerAngkatan(LM, T);
+            jedaLayar();
+            menuFiturBonus(LM, LMK, LK, T);
+            break;
+        case 0:
+            menu(LM, LMK, LK, T);
+            break;
+        default:
+            menuFiturBonus(LM, LMK, LK, T);
+    }
 }

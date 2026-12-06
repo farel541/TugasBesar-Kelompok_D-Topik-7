@@ -3,8 +3,6 @@
 namespace
 {
     void appendKeanggotaan(ListKeanggotaan &LK, ListMahasiswa LM, ListKmts LMK, const string &nim, const string &kodeKmts, const string &tgl, const string &jabatan, const string &status)
-    /* I.S. mahasiswa dengan NIM dan komunitas dengan kode tersedia
-       F.S. elemen keanggotaan baru ditambahkan ke LK dan terhubung ke mahasiswa serta komunitas */
     {
         addressMhs parent = findMahasiswa(LM, nim);
         addressKmts child = findKmts(LMK, kodeKmts);
@@ -14,11 +12,20 @@ namespace
             insertLastKeanggotaan(LK, node);
         }
     }
+
+    Aktivitas makeAktivitas(int id, const string &nim, const string &kodeKmts, const string &kegiatan, int poin)
+    {
+        Aktivitas info;
+        info.idAktivitas = id;
+        info.NIM = nim;
+        info.kodeKomunitas = kodeKmts;
+        info.namaKegiatan = kegiatan;
+        info.poinKeaktifan = poin;
+        return info;
+    }
 }
 
 void dummyMahasiswa(ListMahasiswa &LM)
-/* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi 6 mahasiswa dalam DLL */
 {
     const infotypeMahasiswa data[] = {
         {"1030123001", "Andi_Saputra", "S1_Informatika", "2023"},
@@ -30,14 +37,11 @@ void dummyMahasiswa(ListMahasiswa &LM)
     };
 
     for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressMhs node = alokasiMahasiswa(data[i]);
-        insertLastMahasiswa(LM, node);
+        insertLastMahasiswa(LM, alokasiMahasiswa(data[i]));
     }
 }
 
 void dummyKomunitas(ListKmts &LMK)
-/* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi 5 komunitas dalam DLL */
 {
     const infotypeKomunitas data[] = {
         {"Central_Computer_Improvement", "CCI", "Teknologi"},
@@ -48,14 +52,11 @@ void dummyKomunitas(ListKmts &LMK)
     };
 
     for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressKmts node = alokasiKmts(data[i]);
-        insertLastKmts(LMK, node);
+        insertLastKmts(LMK, alokasiKmts(data[i]));
     }
 }
 
 void dummyKeanggotaan(ListKeanggotaan &LK, ListMahasiswa LM, ListKmts LMK)
-/* I.S. LM berisi 6 mahasiswa dan LMK berisi 5 komunitas
-   F.S. LK terhubung ke mahasiswa dan komunitas; total 10 relasi */
 {
     appendKeanggotaan(LK, LM, LMK, "1030123001", "CCI", "10-09-2025", "Ketua_Divisi", "Aktif");
     appendKeanggotaan(LK, LM, LMK, "1030123001", "ROBOT", "15-09-2025", "Anggota", "Aktif");
@@ -67,4 +68,26 @@ void dummyKeanggotaan(ListKeanggotaan &LK, ListMahasiswa LM, ListKmts LMK)
     appendKeanggotaan(LK, LM, LMK, "1030123004", "BASKET", "24-09-2025", "Bendahara", "Aktif");
     appendKeanggotaan(LK, LM, LMK, "1030123005", "ROBOT", "25-09-2025", "Anggota", "Aktif");
     appendKeanggotaan(LK, LM, LMK, "1030123006", "FOTOGRAFI", "28-09-2025", "Anggota", "Aktif");
+}
+
+void dummyAktivitas(BST &T, ListKeanggotaan LK)
+{
+    const Aktivitas data[] = {
+        makeAktivitas(5042, "1030123001", "CCI", "Workshop_Web_Dev", 30),
+        makeAktivitas(2190, "1030123001", "ROBOT", "Kontes_Robot_Indonesia", 50),
+        makeAktivitas(7410, "1030123001", "SEARCH", "English_Speech_Contest", 25),
+        makeAktivitas(8311, "1030123002", "CCI", "Hackathon_Kampus", 45),
+        makeAktivitas(1205, "1030123002", "BASKET", "Turnamen_Antar_Fakultas", 20),
+        makeAktivitas(3450, "1030123003", "SEARCH", "National_Debate", 40),
+        makeAktivitas(6720, "1030123004", "BASKET", "Liga_Mahasiswa", 35),
+        makeAktivitas(3918, "1030123005", "ROBOT", "Pelatihan_Mikrokontroler", 25),
+        makeAktivitas(9102, "1030123003", "FOTOGRAFI", "Pameran_Foto_Kampus", 30),
+        makeAktivitas(4511, "1030123006", "FOTOGRAFI", "Hunting_Foto_Bandung", 15)
+    };
+
+    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
+        if (findKeanggotaan(LK, data[i].NIM, data[i].kodeKomunitas) != nullptr && findAktivitas(T, data[i].idAktivitas) == nullptr) {
+            insertAktivitas(T, alokasiAktivitas(data[i]));
+        }
+    }
 }
