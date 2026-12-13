@@ -25,5 +25,5 @@ void khusus3_top5MahasiswaAktif(ListMahasiswa LM, BST T);
 void khusus4_tampilSemuaAktivitas(BST T);
 /* I.S. T terdefinisi
    F.S. menampilkan seluruh aktivitas yang pernah diselenggarakan secara terurut */
-
+int hitungTotalPoinNIM(addressAktivitas root, string NIM);
 #endif // KHUSUS_H_INCLUDED

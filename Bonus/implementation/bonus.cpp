@@ -1,4 +1,5 @@
 #include "../header/bonus.h"
+#include "../../Khusus/header/khusus.h"
 
 namespace
 {
@@ -26,19 +27,6 @@ namespace
         }
 
         return cocok + hitungAktivitasMahasiswa(root->left, NIM) + hitungAktivitasMahasiswa(root->right, NIM);
-    }
-
-    int hitungPoinMahasiswa(addressAktivitas root, string NIM) {
-        if (root == nullptr) {
-            return 0;
-        }
-
-        int poin = 0;
-        if (root->info.NIM == NIM) {
-            poin = root->info.poinKeaktifan;
-        }
-
-        return poin + hitungPoinMahasiswa(root->left, NIM) + hitungPoinMahasiswa(root->right, NIM);
     }
 }
 
@@ -115,11 +103,12 @@ void bonus3_rekapKeaktifanPerAngkatan(ListMahasiswa LM, BST T) {
     addressMhs M = LM.first;
     while (M != nullptr) {
         int idx = -1;
-        for (int i = 0; i < jumlahKelompok; i++) {
+        int i = 0;
+        while (i < jumlahKelompok && idx == -1) {
             if (rekap[i].angkatan == M->info.angkatan) {
                 idx = i;
-                break;
             }
+            i++;
         }
 
         if (idx == -1 && jumlahKelompok < 50) {
@@ -134,7 +123,7 @@ void bonus3_rekapKeaktifanPerAngkatan(ListMahasiswa LM, BST T) {
         if (idx != -1) {
             rekap[idx].jumlahMahasiswa++;
             rekap[idx].totalAktivitas += hitungAktivitasMahasiswa(T.root, M->info.NIM);
-            rekap[idx].totalPoin += hitungPoinMahasiswa(T.root, M->info.NIM);
+            rekap[idx].totalPoin += hitungTotalPoinNIM(T.root, M->info.NIM);
         }
 
         M = M->next;

@@ -88,3 +88,14 @@ void showAllKeanggotaan(ListKeanggotaan LK) {
         P = P->next;
     }
 }
+
+bool isKomunitasDireferensikan(ListKeanggotaan LK, addressKmts K) {
+    addressKgtn R = LK.first;
+    while (R != nullptr) {
+        if (R->toKomunitas == K) {
+            return true;
+        }
+        R = R->next;
+    }
+    return false;
+}

@@ -113,5 +113,7 @@ void showAllKeanggotaan(ListKeanggotaan LK);
 InfotypeKeanggotaan inputDataKeanggotaan();
 /* I.S. ~
    F.S. meminta data keanggotaan dari user */
-
+bool isKomunitasDireferensikan(ListKeanggotaan LK, addressKmts K);
+/* I.S. terdefinisi list keanggotaan LK dan alamat komunitas K
+   F.S. true jika komunitas masih direferensikan oleh keanggotaan mahasiswa */
 #endif // KEANGGOTAAN_H_INCLUDED

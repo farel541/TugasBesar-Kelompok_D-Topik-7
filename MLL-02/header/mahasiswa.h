@@ -99,9 +99,6 @@ void showAllMahasiswa(ListMahasiswa LM);
 /* I.S. terdefinisi list LM yang mungkin kosong
    F.S. jika list tidak kosong menampilkan semua info yang ada pada list */
 
-bool isKomunitasDireferensikan(ListKeanggotaan LK, addressKmts K);
-/* I.S. terdefinisi list keanggotaan LK dan alamat komunitas K
-   F.S. true jika komunitas masih direferensikan oleh keanggotaan mahasiswa */
 
 infotypeMahasiswa inputDataMahasiswa();
 /* I.S. ~

@@ -1,7 +1,5 @@
 #include "../../BST/header/aktivitasBST.h"
 
-#include "../header/aktivitasBST.h"
-
 bool isEmpty(BST T) {
     return (T.root == nullptr);
 }
