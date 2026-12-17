@@ -35,7 +35,9 @@ void khusus1_gabungKomunitas(ListMahasiswa &LM, ListKmts &LMK, ListKeanggotaan &
 
 void khusus2_catatAktivitas(BST &T, ListMahasiswa LM, ListKmts LMK, ListKeanggotaan LK) {
     Aktivitas akt = inputDataAktivitas();
-    if (findAktivitas(T, akt.idAktivitas) != nullptr) {
+    if (akt.poinKeaktifan <= 0) {
+        cout << "Gagal: Poin keaktifan harus lebih dari 0." << endl;
+    } else if (findAktivitas(T, akt.idAktivitas) != nullptr) {
         cout << "Gagal: ID Aktivitas " << akt.idAktivitas << " sudah digunakan." << endl;
     } else if (findKeanggotaan(LK, akt.NIM, akt.kodeKomunitas) == nullptr) {
         cout << "Gagal: Mahasiswa (" << akt.NIM << ") belum terdaftar sebagai anggota komunitas (" << akt.kodeKomunitas << ")." << endl;

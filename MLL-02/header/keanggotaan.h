@@ -116,4 +116,7 @@ InfotypeKeanggotaan inputDataKeanggotaan();
 bool isKomunitasDireferensikan(ListKeanggotaan LK, addressKmts K);
 /* I.S. terdefinisi list keanggotaan LK dan alamat komunitas K
    F.S. true jika komunitas masih direferensikan oleh keanggotaan mahasiswa */
+bool isMahasiswaDireferensikan(ListKeanggotaan LK, addressMhs M);
+/* I.S. list keanggotaan LK dan pointer mahasiswa M terdefinisi
+   F.S. mengembalikan true jika mahasiswa M masih tercatat di list keanggotaan LK */
 #endif // KEANGGOTAAN_H_INCLUDED

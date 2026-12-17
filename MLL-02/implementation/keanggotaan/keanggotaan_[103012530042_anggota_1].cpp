@@ -88,7 +88,16 @@ void showAllKeanggotaan(ListKeanggotaan LK) {
         P = P->next;
     }
 }
-
+bool isMahasiswaDireferensikan(ListKeanggotaan LK, addressMhs M) {
+    addressKgtn P = LK.first;
+    while (P != nullptr) {
+        if (P->toMahasiswa == M) {
+            return true;
+        }
+        P = P->next;
+    }
+    return false;
+}
 bool isKomunitasDireferensikan(ListKeanggotaan LK, addressKmts K) {
     addressKgtn R = LK.first;
     while (R != nullptr) {
